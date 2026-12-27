@@ -1289,6 +1289,25 @@ position = Vector2(60, 0)
 
 [node name="Platforms" type="Node" parent="." unique_id=266174015]
 
+[node name="PlatformStatic2" type="StaticBody2D" parent="Platforms" unique_id=348999481]
+z_index = -1
+position = Vector2(0, 474.285)
+rotation = 0.711236
+collision_layer = 16
+collision_mask = 0
+
+[node name="Sprite2" type="Sprite2D" parent="Platforms/PlatformStatic2" unique_id=43202928]
+position = Vector2(-88.692, 10.5003)
+rotation = -0.246293
+texture = ExtResource("6")
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/PlatformStatic2" unique_id=1367996298]
+texture = ExtResource("6")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Platforms/PlatformStatic2" unique_id=1611974508]
+position = Vector2(-3.20203, -8.41145)
+polygon = PackedVector2Array(-170.838, 7.9798, -90.8381, -15.201, 95.0401, -20.233, 83.4959, 3.25599, -51.1185, 8.44958, -176.787, 34.856)
+
 [node name="Platform" parent="Platforms" unique_id=210853129 instance=ExtResource("3")]
 z_index = 0
 position = Vector2(786.00006, 526.00006)
@@ -1328,6 +1347,10 @@ position = Vector2(-3.20203, -8.41145)
 polygon = PackedVector2Array(-170.838, 7.9798, -90.8381, -15.201, 95.0401, -20.233, 83.4959, 3.25599, -51.1185, 8.44958, -176.787, 34.856)
 
 [node name="Enemies" type="Node" parent="." unique_id=1326856649]
+
+[node name="Enemy5" parent="Enemies" unique_id=713339734 instance=ExtResource("2")]
+z_index = 2
+position = Vector2(300, 1220)
 
 [node name="Enemy2" parent="Enemies" unique_id=2133034494 instance=ExtResource("2")]
 z_index = 2
