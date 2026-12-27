@@ -12,7 +12,7 @@ script = ExtResource("2")
 [node name="Level" parent="." unique_id=1649690127 instance=ExtResource("3")]
 
 [node name="Player" parent="Level" unique_id=1220098078 instance=ExtResource("4")]
-position = Vector2(90, 546)
+position = Vector2(90, 100)
 
 [node name="InterfaceLayer" type="CanvasLayer" parent="." unique_id=1708647710]
 layer = 100
