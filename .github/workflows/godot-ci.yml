@@ -1,0 +1,53 @@
+
+name: godot-ci
+
+on:
+  push:
+    branches: [main]
+
+env:
+  GODOT_VERSION: "4.8"
+
+jobs:
+  export-game:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    name: Export game
+
+    steps:
+      # Загрузка исходного кода
+      - name: Checkout source code
+        uses: actions/checkout@v3
+
+      # Экспорт игры
+      - name: Godot Export
+        id: export
+        uses: firebelley/godot-export@v7.0.0
+
+        with:
+          godot_executable_download_url: https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_linux.x86_64.zip
+
+          godot_export_templates_download_url: https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_export_templates.tpz
+
+          relative_project_path: ./
+          cache: true
+          archive_output: true
+
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+
+      # Публикация готовой игры
+      - name: Create release
+        uses: ncipollo/release-action@v1.18.0
+
+        with:
+          token: ${{ secrets.GH_TOKEN }}
+          generateReleaseNotes: true
+          tag: build-${{ github.run_number }}
+          commit: ${{ github.sha }}
+          artifacts: ${{ steps.export.outputs.archive_directory }}/*
+          artifactErrorsFailBuild: true
+
